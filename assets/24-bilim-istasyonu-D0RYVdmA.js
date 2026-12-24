@@ -1,0 +1,1 @@
+var e=new URL(`24-bilim-istasyonu-DP-qeg_k.glb`,import.meta.url).href;export{e as default};

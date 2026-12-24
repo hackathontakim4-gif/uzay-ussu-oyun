@@ -1,0 +1,1 @@
+var e=new URL(`19-su-geri-kazanim-By_7fBUE.glb`,import.meta.url).href;export{e as default};

@@ -1,0 +1,1 @@
+var e=new URL(`27-inis-araci-GFxhHifn.glb`,import.meta.url).href;export{e as default};

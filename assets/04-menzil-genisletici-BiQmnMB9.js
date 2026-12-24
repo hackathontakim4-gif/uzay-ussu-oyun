@@ -1,0 +1,1 @@
+var e=new URL(`04-menzil-genisletici-GsE9nPn4.glb`,import.meta.url).href;export{e as default};

@@ -1,0 +1,1 @@
+var e=new URL(`03-elektrik-rolesi-at_dEj2-.glb`,import.meta.url).href;export{e as default};

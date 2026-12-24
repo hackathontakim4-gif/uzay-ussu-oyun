@@ -1,0 +1,1 @@
+var e=new URL(`20-su-rafinerisi-DDXB85Iz.glb`,import.meta.url).href;export{e as default};

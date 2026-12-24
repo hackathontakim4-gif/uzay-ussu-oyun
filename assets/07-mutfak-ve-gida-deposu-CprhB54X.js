@@ -1,0 +1,1 @@
+var e=new URL(`07-mutfak-ve-gida-deposu-D1eLQu7w.glb`,import.meta.url).href;export{e as default};

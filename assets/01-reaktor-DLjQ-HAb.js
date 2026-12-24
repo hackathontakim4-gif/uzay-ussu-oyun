@@ -1,0 +1,1 @@
+var e=new URL(`01-reaktor-D2rrdW-j.glb`,import.meta.url).href;export{e as default};

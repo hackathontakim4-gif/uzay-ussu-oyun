@@ -1,0 +1,1 @@
+var e=new URL(`26-astronot-xK6hPfhb.glb`,import.meta.url).href;export{e as default};

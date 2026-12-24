@@ -1,0 +1,1 @@
+var e=new URL(`12-hava-kilidi-v2-BBCUX34c.glb`,import.meta.url).href;export{e as default};

@@ -1,0 +1,1 @@
+var e=new URL(`14-rover-garaji-ClL1AKtK.glb`,import.meta.url).href;export{e as default};

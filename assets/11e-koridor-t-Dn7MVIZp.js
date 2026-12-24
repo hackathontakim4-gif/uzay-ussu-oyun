@@ -1,0 +1,1 @@
+var e=new URL(`11e-koridor-t-C8whSArs.glb`,import.meta.url).href;export{e as default};

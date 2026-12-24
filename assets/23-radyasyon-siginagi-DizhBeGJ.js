@@ -1,0 +1,1 @@
+var e=new URL(`23-radyasyon-siginagi-670y3HF7.glb`,import.meta.url).href;export{e as default};
