@@ -1,0 +1,87 @@
+<!doctype html>
+<!-- Oyuncu geri bildirim formu (K-155). Oyundan bağımsız, tek dosya, dış istek yok. Yanıt saklamaz ve göndermez:
+     oyuncu metni kopyalar ya da telefonun paylaş menüsüyle takıma yollar. -->
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex"><title>Geri bildirim formu · Habitat Simülasyonu</title>
+<style>
+*{box-sizing:border-box}
+body{font:16px/1.5 system-ui,"Segoe UI",sans-serif;color:#e8edf7;background:#0d1322;margin:0;padding:16px}
+main{max-width:640px;margin:0 auto}h1{font-size:23px;margin:4px 0 8px}h2{font-size:18px;margin:28px 0 4px;color:#7fb2f0}
+.not{background:#18213a;border-radius:8px;padding:11px 13px}
+label.s,legend{display:block;font-weight:600;padding:0;margin:16px 0 6px}fieldset{border:0;margin:14px 0 0;padding:0;min-width:0}
+.o{display:flex;flex-wrap:wrap;gap:8px}.o label{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;background:#18213a;border:1px solid #3a4768;border-radius:8px;cursor:pointer}
+.o label:has(:checked){border-color:#5fce8a;background:#17352b}.o input{width:18px;height:18px;margin:0;accent-color:#5fce8a}
+textarea,input[type=number]{font:inherit;color:inherit;background:#18213a;border:1px solid #3a4768;border-radius:8px;padding:9px 11px;width:100%}
+textarea{min-height:68px;resize:vertical}.iki{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+:is(textarea,input,button):focus-visible{outline:2px solid #7fb2f0;outline-offset:2px}
+.d{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}button{font:inherit;font-weight:600;min-height:48px;padding:0 20px;border-radius:8px;border:1px solid #3a4768;background:#18213a;color:inherit;cursor:pointer;flex:1 1 200px}
+button.ana{background:#236b45;border-color:#5fce8a}#durum{min-height:24px;margin:12px 0}#metin{min-height:220px}[hidden]{display:none!important}
+</style></head><body><main>
+<h1>Geri bildirim formu</h1>
+<p class="not">Oyunu denediğin için teşekkürler! Yaklaşık 5 dakika sürer. Seni değil oyunu deniyoruz: yanlış cevap yok, “anlamadım” yazman da işimize yarar. <b>Adını yazma.</b></p>
+<form id="form">
+<h2>1. Oyunun</h2>
+<fieldset data-soru="Nerede oynadın?"><legend>Nerede oynadın?</legend><div class="o" data-secenek="Bilgisayar|Telefon|Tablet"></div></fieldset>
+<fieldset data-soru="Nasıl bitti?"><legend>Nasıl bitti?</legend><div class="o" data-secenek="Kazandım|Kaybettim|Yarıda bıraktım"></div></fieldset>
+<div class="iki"><div><label class="s" for="gun">Kaçıncı günde bitti?</label><input type="number" id="gun" min="1" max="14" inputmode="numeric" data-soru="Kaçıncı günde bitti?"></div>
+<div><label class="s" for="yuzde">Başarı yüzdesi</label><input type="number" id="yuzde" min="0" max="100" inputmode="numeric" data-soru="Başarı yüzdesi"></div></div>
+<h2>2. Kendi cümlelerinle</h2>
+<label class="s" for="a1">Bu oyunda amacın neydi?</label><textarea id="a1" data-soru="Bu oyunda amacın neydi?"></textarea>
+<label class="s" for="a2">Oyun neden öyle bitti? Neden kazandın ya da kaybettin?</label><textarea id="a2" data-soru="Oyun neden öyle bitti?"></textarea>
+<label class="s" for="a3">Kurduğun bir yapı ne zaman çalışmıyor?</label><textarea id="a3" data-soru="Kurduğun bir yapı ne zaman çalışmıyor?"></textarea>
+<label class="s" for="a4">Ekranda bir uyarı gördün mü? Gördüysen ne diyordu, sen ne yaptın?</label><textarea id="a4" data-soru="Uyarı gördün mü, ne yaptın?"></textarea>
+<h2>3. Ne kadar katılıyorsun?</h2>
+<fieldset data-soru="Nasıl başlayacağımı anladım"><legend>Oyuna nasıl başlayacağımı anladım.</legend><div class="o" data-secenek="Evet|Biraz|Hayır"></div></fieldset>
+<fieldset data-soru="Sırada ne yapacağımı biliyordum"><legend>Sırada ne yapmam gerektiğini biliyordum.</legend><div class="o" data-secenek="Evet|Biraz|Hayır"></div></fieldset>
+<fieldset data-soru="Yazıları okudum, düğmelere bastım"><legend>Yazıları rahat okudum, düğmelere rahat bastım.</legend><div class="o" data-secenek="Evet|Biraz|Hayır"></div></fieldset>
+<fieldset data-soru="Oyun akıcı çalıştı"><legend>Oyun takılmadan, akıcı çalıştı.</legend><div class="o" data-secenek="Evet|Biraz|Hayır"></div></fieldset>
+<fieldset data-soru="Bir kez daha oynamak isterim"><legend>Bir kez daha oynamak isterim.</legend><div class="o" data-secenek="Evet|Biraz|Hayır"></div></fieldset>
+<h2>4. Son sorular</h2>
+<label class="s" for="b1">En çok nerede zorlandın ya da takıldın?</label><textarea id="b1" data-soru="En çok nerede zorlandın?"></textarea>
+<label class="s" for="b2">Bozuk ya da garip görünen bir şey oldu mu?</label><textarea id="b2" data-soru="Bozuk ya da garip bir şey oldu mu?"></textarea>
+<label class="s" for="b3">Oyunda tek bir şeyi değiştirebilseydin ne olurdu?</label><textarea id="b3" data-soru="Tek bir şeyi değiştirsen ne olurdu?"></textarea>
+<h2>5. Bize gönder</h2>
+<p class="not">Yanıtların kendiliğinden gitmez, bu sayfada kalır. Kopyala ya da paylaş, sonra oyunun bağlantısını sana gönderen kişiye mesajla yolla.</p>
+<div class="d"><button type="submit" class="ana">Yanıtları kopyala</button><button type="button" id="paylas" hidden>Paylaş</button></div>
+</form>
+<p id="durum" role="status"></p>
+<div id="kutu" hidden><label class="s" for="metin">Yanıtların</label><textarea id="metin" readonly></textarea></div>
+</main>
+<script>
+const $ = (q) => document.querySelector(q);
+let n = 0;
+for (const k of document.querySelectorAll('[data-secenek]')) {
+  const ad = 'soru' + n++;
+  for (const s of k.dataset.secenek.split('|')) {
+    const l = document.createElement('label'), r = document.createElement('input');
+    r.type = 'radio'; r.name = ad; r.value = s;
+    l.append(r, s); k.append(l);
+  }
+}
+const yanit = (e) => (e.matches('fieldset') ? e.querySelector(':checked')?.value : e.value.trim()) || '';
+function topla() {
+  const l = [...document.querySelectorAll('[data-soru]')].map((e) => [e.dataset.soru, yanit(e)]);
+  if (!l.some(([, y]) => y)) { $('#durum').textContent = 'Henüz hiçbir soruyu yanıtlamadın.'; $('#kutu').hidden = true; return null; }
+  const m = ['Habitat Simülasyonu · oyuncu yanıtları', ...l.map(([s, y]) => `${s}\n> ${y || '(boş)'}`)].join('\n\n');
+  $('#metin').value = m; $('#kutu').hidden = false;
+  return m;
+}
+$('#form').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const m = topla();
+  if (!m) return;
+  let oldu = false;
+  try { await navigator.clipboard.writeText(m); oldu = true; } catch { $('#metin').select(); try { oldu = document.execCommand('copy'); } catch { /* elle kopyalanır */ } }
+  $('#durum').textContent = oldu ? 'Kopyalandı ✓ Şimdi mesaj uygulamasını aç, yapıştır ve gönder.' : 'Kopyalanamadı. Aşağıdaki metne basılı tutup kendin kopyala.';
+});
+$('#form').noValidate = true;
+if (navigator.share) {
+  $('#paylas').hidden = false;
+  $('#paylas').addEventListener('click', async () => {
+    const m = topla();
+    if (!m) return;
+    try { await navigator.share({ text: m }); $('#durum').textContent = 'Paylaşma menüsü kapandı. Mesajın gittiğini kontrol et.'; }
+    catch (h) { if (h.name !== 'AbortError') $('#durum').textContent = 'Paylaşılamadı. “Yanıtları kopyala” düğmesini kullan.'; }
+  });
+}
+</script></body></html>
